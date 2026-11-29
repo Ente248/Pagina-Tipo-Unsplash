@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Vista de detalle de obra en Caleidoscopio con ficha técnica, descarga y guardado." />
+  <title>Caleidoscopio · Detalle de obra</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="detalle">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Caleidoscopio Inicio">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Caleidoscopio</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a class="nav-link" href="index.html">Inicio</a>
+        <a class="nav-link" href="listado.html">Listado</a>
+        <a class="nav-link active" href="detalle.html?id=1">Detalle</a>
+        <a class="nav-link nav-badge" href="listado.html?guardados=1">
+          Guardados <span id="savedCountBadge" class="badge">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="breadcrumb-bar">
+        <a id="backToListLink" href="listado.html" class="link-inline">← Volver al listado</a>
+        <div class="detail-step-nav">
+          <a id="prevWorkLink" href="#" class="btn btn-ghost btn-sm">← Anterior</a>
+          <a id="nextWorkLink" href="#" class="btn btn-ghost btn-sm">Siguiente →</a>
+        </div>
+      </div>
+
+      <article id="detailContainer" class="detail-card" aria-live="polite"></article>
+
+      <section class="section-spacer">
+        <div class="section-head">
+          <div>
+            <h2>Obras relacionadas</h2>
+            <p>Otras piezas de la misma temática o colección.</p>
+          </div>
+          <a id="relatedCategoryLink" href="listado.html" class="link-inline">Ver temática →</a>
+        </div>
+        <div id="relatedWorksGrid" class="gallery-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Caleidoscopio</strong> · Detalle conectado a <code>listado.html</code> e <code>index.html</code>.</p>
+      <div class="footer-links">
+        <a href="index.html">Inicio</a>
+        <a href="listado.html">Listado</a>
+        <a href="detalle.html?id=1">Detalle</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

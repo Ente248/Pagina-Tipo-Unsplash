@@ -1,12 +1,14 @@
-# Sprint 1 · Ingeniería inversa
+# Clon · Caleidoscopio (Sprint 1 · H1.2)
 
-Aquí va tu recreación de 3 pantallas del sitio de referencia (historia H1.2), en
-**HTML, CSS y JavaScript puro**, sin TypeScript ni frameworks.
+Recreación multipágina en **HTML, CSS y JavaScript puro** sin frameworks ni TypeScript, conectando tres pantallas con navegación por enlaces, parámetros en URL y estado persistente en `localStorage`.
 
-1. Estudia el sitio con DevTools y documenta lo que encuentres en `docs/ingenieria-inversa.md`.
-2. Crea una página por pantalla: `index.html`, `listado.html`, `detalle.html`.
-3. Usa tu propia marca: nombre, logo, colores e imágenes tuyos.
-4. Verifica que se vea bien a 375 px (teléfono) y a 1280 px (computador).
-5. Para verla en vivo, abre esta carpeta con la extensión Live Server de VS Code.
+## Páginas incluidas
 
-Desde el Sprint 2 el producto se construye en `src/` con TypeScript.
+- `index.html`: Portada de **Caleidoscopio** con buscador que redirige a `listado.html?q=...`, accesos directos por categoría (`listado.html?categoria=...`) y obras destacadas.
+- `listado.html`: Catálogo filtrable por palabra clave, orientación (`todas`, `cuadrada`, `horizontal`, `vertical`), categoría y obras guardadas (`listado.html?guardados=1`). Cada tarjeta enlaza a `detalle.html?id=...`.
+- `detalle.html`: Vista detallada de cada obra (`?id=...`) con dimensiones, orientación, licencia, etiquetas, botón de guardar/quitar de colección, descarga directa y obras relacionadas.
+
+## Cómo probarlo
+
+1. Abre la carpeta `clon` con **Live Server** en VS Code o ejecuta `npx serve clon`.
+2. Comprueba la vista en **375 px** (móvil) y **1280 px** (escritorio) desde las herramientas de desarrollador del navegador.

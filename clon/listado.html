@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Listado filtrable de obras en Caleidoscopio por categoría, orientación, búsqueda y guardados." />
+  <title>Caleidoscopio · Listado</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="listado">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Caleidoscopio Inicio">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Caleidoscopio</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a class="nav-link" href="index.html">Inicio</a>
+        <a class="nav-link active" href="listado.html">Listado</a>
+        <a class="nav-link" href="detalle.html?id=1">Detalle</a>
+        <a class="nav-link nav-badge" href="listado.html?guardados=1">
+          Guardados <span id="savedCountBadge" class="badge">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="catalog-header">
+        <div>
+          <p class="eyebrow">Catálogo</p>
+          <h1>Explorar composiciones</h1>
+          <p>Filtra por palabra clave, categoría, orientación o tus obras guardadas.</p>
+        </div>
+        <div id="resultsSummary" class="results-summary" aria-live="polite"></div>
+      </div>
+
+      <section class="filters-panel" aria-label="Filtros del catálogo">
+        <div class="filters-top">
+          <div class="search-input-wrap">
+            <label for="catalogSearchInput" class="sr-only">Buscar en el catálogo</label>
+            <input
+              id="catalogSearchInput"
+              type="search"
+              placeholder="Buscar por título, autor o etiqueta..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="orientation-wrap">
+            <label for="orientationSelect" class="filter-label">Orientación</label>
+            <select id="orientationSelect" class="select-control">
+              <option value="todas">Todas</option>
+              <option value="cuadrada">Cuadrada</option>
+              <option value="horizontal">Horizontal</option>
+              <option value="vertical">Vertical</option>
+            </select>
+          </div>
+
+          <button id="clearFiltersBtn" type="button" class="btn btn-ghost">Limpiar filtros</button>
+        </div>
+
+        <div id="categoryChips" class="chips-row" role="group" aria-label="Filtrar por categoría"></div>
+      </section>
+
+      <div id="catalogGrid" class="gallery-grid"></div>
+
+      <div id="emptyState" class="empty-state hidden">
+        <h2>No hay obras que coincidan con los filtros</h2>
+        <p>Prueba limpiando la búsqueda o seleccionando otra categoría.</p>
+        <button id="resetEmptyBtn" type="button" class="btn btn-primary">Restablecer filtros</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Caleidoscopio</strong> · Catálogo interactivo sincronizado por URL y <code>localStorage</code>.</p>
+      <div class="footer-links">
+        <a href="index.html">Inicio</a>
+        <a href="listado.html">Listado</a>
+        <a href="detalle.html?id=1">Detalle</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
