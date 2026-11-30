@@ -87,8 +87,7 @@ Cada funcionalidad del alcance será una carpeta en `src/`. Nómbralas en inglé
 
 ## 8. Modelo de datos
 
-Diagrama entidad-relación y tablas PostgreSQL con tipos, claves y restricciones.
-GitHub dibuja diagramas Mermaid; edita este ejemplo:
+Modelo relacional inicial para PostgreSQL 17, alineado con el catálogo, filtros (`categoría`, `etiquetas`, `orientación`), detalle de imagen, conteo de descargas y colección de favoritos:
 
 ```mermaid
 erDiagram
@@ -96,6 +95,7 @@ erDiagram
   CATEGORY ||--o{ PHOTO : clasifica
   PHOTO ||--o{ PHOTO_TAG : tiene
   TAG ||--o{ PHOTO_TAG : etiquetada_en
+  PHOTO ||--o{ FAVORITE : guardada_en
 
   AUTHOR {
     int id PK
@@ -131,6 +131,11 @@ erDiagram
     int photo_id PK, FK
     int tag_id PK, FK
   }
+  FAVORITE {
+    text session_key PK
+    int photo_id PK, FK
+    timestamptz guardado_en
+  }```
 
 ## 9. Reto técnico distintivo
 
@@ -138,9 +143,11 @@ Filtros Manipulando Pixeles en CANVAS (ImageData)
 
 ## 10. Riesgos y preguntas abiertas
 
-- Riesgo de rendimiento en carga de imágenes externas: Si las URLs de prueba apuntan a imágenes muy pesadas sin miniaturas, la carga inicial puede volverse lenta. Mitigación: usar parámetros de tamaño/calidad en las URLs de semilla y carga diferida (`loading="lazy"`).
-- Complejidad en filtros combinados con múltiples etiquetas: Definir si al seleccionar varias etiquetas la búsqueda debe mostrar fotos que cumplan todas las etiquetas (AND) o al menos una (OR). 
+
+    Riesgo de rendimiento en carga de imágenes externas: Si las URLs de prueba apuntan a imágenes muy pesadas sin miniaturas, la carga inicial puede volverse lenta. Mitigación: usar parámetros de tamaño/calidad en las URLs de semilla y carga diferida (loading="lazy").
+
+    Complejidad en filtros combinados con múltiples etiquetas: Definir si al seleccionar varias etiquetas la búsqueda debe mostrar fotos que cumplan todas las etiquetas (AND) o al menos una (OR).
 
 Pregunta abierta:
 
-Hacerca del almacenamiento me gustaria preguntar si en los próximos sprints las nuevas fotos se registrarán mediante URL externa validada o subida directa al servidor local.
+Acerca del almacenamiento me gustaría preguntar si en los próximos sprints las nuevas fotos se registrarán mediante URL externa validada o subida directa al servidor local.
