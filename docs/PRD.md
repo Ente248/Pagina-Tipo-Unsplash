@@ -135,8 +135,8 @@ erDiagram
     text session_key PK
     int photo_id PK, FK
     timestamptz guardado_en
-  }```
-
+  }
+```
 ## 9. Reto técnico distintivo
 
 Filtros Manipulando Pixeles en CANVAS (ImageData)
