@@ -84,4 +84,7 @@ flowchart LR
   R -. usa .-> S[shared/<br/>structures · algorithms · logger]
 ```
 
-Actualiza esta sección con las funcionalidades de tu producto (historia H2.1).
+## Funcionalidades de Caleidoscopio
+
+- `src/photos/`: catálogo de obras, filtros, ficha de detalle, modelo (`photo.model.ts`), repositorio SQL (`photo.repository.ts`), rutas HTTP (`photo.routes.ts`), cliente API (`photo.api.ts`) y vista (`photo.view.ts`).
+- `src/favorites/`: guardado persistente de obras por sesión, modelo (`favorite.model.ts`), repositorio SQL (`favorite.repository.ts`), rutas HTTP (`favorite.routes.ts`), cliente API (`favorite.api.ts`) y vista (`favorite.view.ts`).
