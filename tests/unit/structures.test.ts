@@ -4,6 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { DoublyLinkedList } from '../../src/shared/structures/linked-list.js';
 import { Queue } from '../../src/shared/structures/queue.js';
+import { HashTable } from '../../src/shared/structures/hash-table.js';
 
 describe('DoublyLinkedList (H3.1)', () => {
   it('append y prepend agregan al final y al inicio', () => {
@@ -99,5 +100,55 @@ describe('Queue (H3.3)', () => {
     expect(drained[0]).toBe(0);
     expect(drained[total - 1]).toBe(total - 1);
     expect(elapsedMs).toBeLessThan(1000);
+  });
+});
+
+describe('HashTable (H3.4)', () => {
+  it('soporta set, get, has, sobrescritura y delete con colisiones', () => {
+    const table = new HashTable<string>(2);
+
+    expect(table.get('obra-1')).toBeUndefined();
+    expect(table.has('obra-1')).toBe(false);
+    expect(table.delete('obra-1')).toBe(false);
+
+    table.set('obra-1', 'Atardecer');
+    table.set('obra-2', 'Niebla');
+    table.set('obra-3', 'Reflejo');
+    table.set('obra-4', 'Silencio');
+
+    expect(table.size).toBe(4);
+    expect(table.has('obra-2')).toBe(true);
+    expect(table.get('obra-2')).toBe('Niebla');
+
+    // Sobrescritura no debe inflar size
+    table.set('obra-2', 'Niebla actualizada');
+    expect(table.size).toBe(4);
+    expect(table.get('obra-2')).toBe('Niebla actualizada');
+
+    // Borrado
+    expect(table.delete('obra-2')).toBe(true);
+    expect(table.has('obra-2')).toBe(false);
+    expect(table.get('obra-2')).toBeUndefined();
+    expect(table.size).toBe(3);
+  });
+
+  it('mantiene búsqueda rápida y consistencia con 10.000 registros', () => {
+    const table = new HashTable<number>();
+    const total = 10_000;
+
+    for (let i = 0; i < total; i++) {
+      table.set(`item-${i}`, i * 10);
+    }
+
+    expect(table.size).toBe(total);
+
+    const start = performance.now();
+    for (let i = 0; i < total; i++) {
+      expect(table.get(`item-${i}`)).toBe(i * 10);
+    }
+    const elapsedMs = performance.now() - start;
+
+    expect(table.get('item-inexistente')).toBeUndefined();
+    expect(elapsedMs).toBeLessThan(500);
   });
 });
