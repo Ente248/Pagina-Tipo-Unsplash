@@ -49,3 +49,43 @@ export class Stack<T> {
     this.#size = 0;
   }
 }
+
+export class UndoRedoManager<T> {
+  #undo = new Stack<T>();
+  #redo = new Stack<T>();
+
+  /** Registra un nuevo estado/acción y limpia el historial de rehacer. */
+  record(state: T): void {
+    this.#undo.push(state);
+    this.#redo.clear();
+  }
+
+  /** Deshace: saca el estado actual de undo, lo pasa a redo y devuelve el anterior. */
+  undo(current: T): T | undefined {
+    if (this.#undo.isEmpty()) return undefined;
+    const previous = this.#undo.pop()!;
+    this.#redo.push(current);
+    return previous;
+  }
+
+  /** Rehace: saca de redo, guarda current en undo y devuelve el estado rehecho. */
+  redo(current: T): T | undefined {
+    if (this.#redo.isEmpty()) return undefined;
+    const next = this.#redo.pop()!;
+    this.#undo.push(current);
+    return next;
+  }
+
+  get canUndo(): boolean {
+    return !this.#undo.isEmpty();
+  }
+
+  get canRedo(): boolean {
+    return !this.#redo.isEmpty();
+  }
+
+  clear(): void {
+    this.#undo.clear();
+    this.#redo.clear();
+  }
+}
