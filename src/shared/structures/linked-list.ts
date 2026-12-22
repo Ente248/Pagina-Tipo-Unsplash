@@ -5,24 +5,95 @@
 // Pista: guarda referencias a `head` (primero) y `tail` (último) y un contador.
 // Completa los métodos y activa las pruebas en tests/unit/structures.test.ts.
 
+interface DoublyLinkedListNode<T> {
+  value: T;
+  prev: DoublyLinkedListNode<T> | null;
+  next: DoublyLinkedListNode<T> | null;
+}
+
 export class DoublyLinkedList<T> {
-  append(_value: T): void {
-    throw new Error('Pendiente: H3.1');
+  private head: DoublyLinkedListNode<T> | null = null;
+  private tail: DoublyLinkedListNode<T> | null = null;
+  private count = 0;
+
+  append(value: T): void {
+    const node: DoublyLinkedListNode<T> = {
+      value,
+      prev: this.tail,
+      next: null,
+    };
+
+    if (this.tail) {
+      this.tail.next = node;
+    } else {
+      this.head = node;
+    }
+
+    this.tail = node;
+    this.count += 1;
   }
 
-  prepend(_value: T): void {
-    throw new Error('Pendiente: H3.1');
+  prepend(value: T): void {
+    const node: DoublyLinkedListNode<T> = {
+      value,
+      prev: null,
+      next: this.head,
+    };
+
+    if (this.head) {
+      this.head.prev = node;
+    } else {
+      this.tail = node;
+    }
+
+    this.head = node;
+    this.count += 1;
   }
 
-  removeAt(_index: number): T | undefined {
-    throw new Error('Pendiente: H3.1');
+  removeAt(index: number): T | undefined {
+    if (index < 0 || index >= this.count || !this.head) {
+      return undefined;
+    }
+
+    let current: DoublyLinkedListNode<T> | null = this.head;
+    for (let i = 0; i < index && current; i += 1) {
+      current = current.next;
+    }
+
+    if (!current) {
+      return undefined;
+    }
+
+    if (current.prev) {
+      current.prev.next = current.next;
+    } else {
+      this.head = current.next;
+    }
+
+    if (current.next) {
+      current.next.prev = current.prev;
+    } else {
+      this.tail = current.prev;
+    }
+
+    const value = current.value;
+    current.prev = null;
+    current.next = null;
+    this.count -= 1;
+    return value;
   }
 
   get size(): number {
-    throw new Error('Pendiente: H3.1');
+    return this.count;
   }
 
   toArray(): T[] {
-    throw new Error('Pendiente: H3.1');
+    const result: T[] = [];
+    let current = this.head;
+    while (current) {
+      result.push(current.value);
+      current = current.next;
+    }
+    return result;
   }
 }
